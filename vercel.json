@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.mjs": {
+      "runtime": "nodejs20.x",
+      "includeFiles": [
+        "server/data/**",
+        "src/site-data.json",
+        "src/projects.json",
+        "src/cvProjects.json"
+      ]
+    }
+  }
+}
