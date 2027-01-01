@@ -1,0 +1,8 @@
+Open-source single repository ledger review — 571x711
+
+Responsive state:
+- Repository rows remain one-column and readable.
+- Organization/program metadata stays under each repository name.
+- Merged count remains visible as the emphasized right-side value.
+- GitHub icon is hidden at the narrow breakpoint to protect content width.
+- Entrance motion has a prefers-reduced-motion override.

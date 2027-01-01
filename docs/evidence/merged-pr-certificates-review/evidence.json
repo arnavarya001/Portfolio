@@ -1,0 +1,50 @@
+{
+  "contract": "Portfolio open-source contributions and certificates sections: make live merged PR activity prominent near the top, publish the supplied certificates with accurate metadata and viewable files, and keep the existing dark/orange visual system.",
+  "targetViewports": ["797x711"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Browser DOM review confirmed labelled open-source and certificates sections, headings, descriptive certificate text, image alt text for the MongoDB preview, and named links for PDFs and the Credly credential."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The implementation keeps the existing grid breakpoints and adds explicit narrow-layout rules for the PR highlight grid, section title, ledger rows, and certificate grid; mobile selectors were reviewed alongside the desktop render."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "The browser DOM exposes the existing Fetching contributions from GitHub loading message before live data resolves."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "The component retains an explicit No merged public pull requests found yet empty state when the API returns no organizations."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The component retains a visible GitHub contributions unavailable message path when the API request fails."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Live contribution rows keep organization, repository, and available PR data independently rendered; certificate cards render with or without optional preview and credential URL."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Rendered live state showed 41 merged PRs, three highlight cards, the grouped ledger, and four certificate cards with local PDF links."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "These public portfolio sections do not expose a permission-gated interaction in the reviewed surface."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "797x711",
+      "artifact": "rendered-oss.txt",
+      "observation": "Open-source section rendered above Problem Solving and Profiles with a large live merged-PR highlight, three PR cards, and the full organization ledger below."
+    },
+    {
+      "viewport": "797x711",
+      "artifact": "rendered-certificates.txt",
+      "observation": "Certificates section rendered four accurately labelled credentials; MongoDB includes the supplied JPEG preview plus PDF and Credly links."
+    }
+  ]
+}

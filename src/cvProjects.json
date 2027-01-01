@@ -24,7 +24,7 @@
       "JavaScript",
       "Netlify / Vercel"
     ],
-    "difficulty": "CV-listed \u00b7 review pending",
+    "difficulty": "CV-listed · review pending",
     "preview": {
       "brand": "YBS CONTRACTS",
       "headline": "Construction, delivered with care.",
@@ -38,8 +38,8 @@
         "Responsive UI",
         "Freelance"
       ],
-      "image": "/projects/ybs-contracts.svg",
-      "imageLabel": "Civil infrastructure portfolio"
+      "image": "/projects/ybs-contracts-case-study.webp",
+      "imageLabel": "Original architectural illustration for the YBS Contracts construction company website. This is conceptual artwork."
     },
     "reviewNotes": [
       "The supplied CV describes this as freelance work for YBS Contracts Pvt. Ltd.",
@@ -72,7 +72,7 @@
       "OCR",
       "SQLite"
     ],
-    "difficulty": "CV-listed \u00b7 review pending",
+    "difficulty": "CV-listed · review pending",
     "preview": {
       "brand": "EXPENSE TRACKER",
       "headline": "Know where the month goes.",
@@ -86,8 +86,8 @@
         "Bill scan",
         "Shared costs"
       ],
-      "image": "/projects/expense-tracker-android.svg",
-      "imageLabel": "Android Kotlin Jetpack Compose app"
+      "image": "/projects/expense-tracker-android-case-study.webp",
+      "imageLabel": "Original phone and receipt illustration for the Android Expense Tracker. This is conceptual artwork."
     },
     "reviewNotes": [
       "Features and technologies here come from the supplied CV.",
@@ -101,7 +101,7 @@
     "tagline": "Manage student records with a Node and MongoDB web app",
     "summary": "A student CRUD application described in the CV with Express, Mongoose, EJS and MongoDB Atlas.",
     "overview": "The CV describes a web-based student management system with create, read, update and delete operations, using MongoDB Atlas for hosted data.",
-    "problem": "Organize student information through a structured web interface and persistent database. The CV notes routing and project-structure fixes; no repository or live URL was supplied for review.",
+    "problem": "Organize student information through a structured web interface and persistent database. The CV notes routing and project-structure fixes; matching source was subsequently located in the coursework repository.",
     "features": [
       "Student record CRUD operations",
       "MongoDB Atlas data storage",
@@ -121,7 +121,7 @@
       "Mongoose",
       "EJS"
     ],
-    "difficulty": "CV-listed \u00b7 review pending",
+    "difficulty": "CV-listed · review pending",
     "preview": {
       "brand": "STUDENT RECORDS",
       "headline": "Student data, in one place.",
@@ -135,13 +135,14 @@
         "Express",
         "MongoDB Atlas"
       ],
-      "image": "/projects/student-records.svg",
-      "imageLabel": "University registrar MongoDB Atlas portal"
+      "image": "/projects/student-records-case-study.webp",
+      "imageLabel": "Student Management System showing the actual Add Student form rendered from its EJS template."
     },
     "reviewNotes": [
       "The CV lists CRUD workflows, MongoDB Atlas and fixes to routing and project structure.",
-      "Repository and live demo URLs were not included, so the code, database integration and reported fixes could not be independently reviewed."
+      "Matching Express/Mongoose source and EJS templates located in Sem-2-Web-dev. No running database or live deployment verified."
     ],
-    "verification": "CV-listed project. Source code and a live URL were not supplied; the implementation and stack remain unverified."
+    "verification": "Matching Express/Mongoose student CRUD source and EJS views found in the coursework repository. Preview captured from the actual Add Student template. Database operations were not exercised.",
+    "repoUrl": "https://github.com/arnavarya001/Sem-2-Web-dev/tree/main/nodejs/sem3/lect11"
   }
 ]

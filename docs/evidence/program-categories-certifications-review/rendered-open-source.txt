@@ -1,0 +1,10 @@
+Rendered browser review of http://127.0.0.1:5173/#open-source
+
+Observed state:
+- Live data rendered 41 MERGED PRs.
+- Contributions were grouped into Linux Foundation Mentorship Orgs (LFX), Google Summer of Code Orgs (GSOC), and Other Open Source Work.
+- LFX rendered 17 merged PRs across kubescape and kubernetes-sigs/headlamp.
+- GSOC rendered 8 merged PRs across stdlib-js/stdlib, sympy/sympy, and sugarlabs/musicblocks.
+- The remaining live repositories stayed visible under Other Open Source Work instead of being silently dropped.
+- Each repository card includes its full name, merged count, repository link, and recent merged PR links.
+- Browser console review returned no errors or warnings.

@@ -1,0 +1,50 @@
+{
+  "contract": "Restore the original prominent merged-PR treatment, classify live repositories into LFX, GSoC, and Other using exact repository overrides, and place My Certifications above Where I practice.",
+  "targetViewports": ["571x711"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Browser DOM review exposed a labelled merged pull request highlight, named LFX/GSoC/Other program regions, repository and PR links, and the My Certifications section before Where I practice."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The narrow browser render showed the large merged-PR count and highlight panel fitting within the viewport; existing narrow rules keep the highlight cards and program columns readable."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Fetching contributions from GitHub remains visible before live data resolves."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "No merged public pull requests found yet remains available when the API returns no organizations."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The GitHub unavailable error path remains visible when the contribution request fails."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Repositories without an exact LFX or GSoC mapping remain in Other Open Source Work instead of being misclassified."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Live data rendered 41 merged PRs: LFX 19 (Kubescape, Minder, Headlamp), GSoC 11 (stdlib, SymPy, Metasploit, Music Blocks, Zulip), and Other 11 (QuantumBilling, Vehicle Management)."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The reviewed public sections do not add a permission-gated interaction."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-open-source.txt",
+      "observation": "The restored large MERGED PR HIGHLIGHTS block appears directly under the open-source heading, followed by corrected LFX, GSOC, and Other columns."
+    },
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-certifications.txt",
+      "observation": "My Certifications renders after Problem Solving and before Where I practice, with four credential cards and working certificate links."
+    }
+  ]
+}

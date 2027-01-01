@@ -62,7 +62,7 @@ function ProjectPreview({ project, large = false }) {
         <img
           className="portfolio-preview-image"
           src={preview.image}
-          alt={`${project.title}: ${preview.imageLabel || 'repository artwork'}`}
+          alt={preview.imageLabel || project.title}
           onError={() => setImageFailed(true)}
         />
       ) : (

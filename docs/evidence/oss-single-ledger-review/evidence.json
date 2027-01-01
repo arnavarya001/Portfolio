@@ -1,0 +1,50 @@
+{
+  "contract": "Keep all open-source repositories in one organized list; show the organization and LFX/GSoC/Other label directly below each repository name; remove category boxes and individual PR titles; make every merged count prominent and highlighted.",
+  "targetViewports": ["987x711", "571x711"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Browser DOM review exposed ten repository links, readable organization/program labels, large merged count labels, live status text, and no individual PR title rows in the success state."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The repository rows render as one column at the desktop review viewport and the mobile media query keeps each row readable with the merged count retained on the right."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "The existing GitHub loading path remains available before live data resolves."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "The existing no merged public pull requests state remains available when the response has no organizations."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The existing GitHub unavailable error path remains available."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Repository rows use repository-level data and remain renderable when optional pull-request detail is absent."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Live browser review showed one merged-contributions overview with 41 total PRs and a single ten-row repository ledger ordered by merged count."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The public open-source section has no permission-gated interaction."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "987x711",
+      "artifact": "rendered-list.txt",
+      "observation": "The success state contains one flat repository list; each row includes the repository, organization/program line, and prominent merged count."
+    },
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-mobile.txt",
+      "observation": "The mobile layout keeps the repository name, organization/program label, and merged count legible in a compact row."
+    }
+  ]
+}

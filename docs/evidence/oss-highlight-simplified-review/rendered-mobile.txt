@@ -1,0 +1,5 @@
+Open-source simplified highlight review — 571x711
+
+The highlight contains only repository full name and merged count labels.
+Individual PR titles, PR descriptions, and “View merged pull request” rows are not rendered.
+Program cards contain only repository identity and merged counts, with repository links retained.

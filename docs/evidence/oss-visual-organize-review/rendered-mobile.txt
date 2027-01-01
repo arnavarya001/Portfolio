@@ -1,0 +1,5 @@
+Open-source visual review — 571x711
+
+The heading and large MERGED PR HIGHLIGHTS block remain visually dominant.
+Program cards remain readable with compact badges, aligned counts, repository identity, and PR links.
+The narrow layout keeps cards in a single column without horizontal overflow.

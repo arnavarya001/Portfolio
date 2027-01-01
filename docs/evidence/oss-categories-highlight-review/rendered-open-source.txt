@@ -1,0 +1,9 @@
+Open source visual review — 571x711
+
+Heading: Contributions in the open.
+Highlight: MERGED PR HIGHLIGHTS — 41 MERGED PRs
+Highlight position: immediately below the open-source heading and description
+LFX: 19 merged — kubescape/kubescape (16), mindersec/minder (2), kubernetes-sigs/headlamp (1)
+GSoC: 11 merged — stdlib-js/stdlib (3), sympy/sympy (3), rapid7/metasploit-framework (2), sugarlabs/musicblocks (2), arnavarya001/zulip (1)
+Other: 11 merged — phravins/QuantumBilling (6), kjaid0341-creator/VEHICLE-MANAGEMENT- (5)
+Live source: GitHub Search API

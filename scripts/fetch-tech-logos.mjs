@@ -1,27 +1,29 @@
-// Downloads every tech logo into public/tech/ so the site is fully self-hosted.
-// Run once with internet:  npm run logos
+// Run npm run logos to refresh the locally served brand artwork.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { GROUPS, fileName } from '../src/techData.js';
+import { logoFiles } from '../src/techData.js';
 
-await mkdir(new URL('../public/tech/', import.meta.url), { recursive: true });
-let ok = 0;
-const missed = [];
-for (const g of GROUPS) {
-  for (const t of g.tech) {
-    let saved = false;
-    for (const url of t.s) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) continue;
-        const body = await res.text();
-        if (!body.includes('<svg')) continue;
-        await writeFile(new URL(`../public/tech/${fileName(t.n)}.svg`, import.meta.url), body);
-        saved = true; ok += 1;
-        console.log('✓', t.n);
-        break;
-      } catch { /* try next source */ }
-    }
-    if (!saved) { missed.push(t.n); console.log('✗', t.n); }
+const directory = new URL('../public/tech/', import.meta.url);
+const special = {
+  ejs: 'https://cdn.simpleicons.org/ejs/B4CA65',
+  express: 'https://cdn.simpleicons.org/express/ffffff',
+  github: 'https://cdn.simpleicons.org/github/ffffff',
+  langchain: 'https://cdn.simpleicons.org/langchain/ffffff',
+  pandas: 'https://cdn.simpleicons.org/pandas/ffffff',
+  jwt: 'https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/jwt-icon.svg',
+  seaborn: 'https://seaborn.pydata.org/_static/logo-mark-lightbg.svg',
+};
+
+await mkdir(directory, { recursive: true });
+for (const slug of Object.values(logoFiles)) {
+  const url = special[slug] || `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/${slug}/${slug}-original.svg`;
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    const body = await response.text();
+    if (!response.ok || !body.includes('<svg')) throw new Error(`Invalid SVG (HTTP ${response.status})`);
+    await writeFile(new URL(slug + '.svg', directory), body);
+    console.log('✓', slug);
+  } catch (error) {
+    console.error(slug, error.message);
+    process.exitCode = 1;
   }
 }
-console.log(`\n${ok} logos saved to public/tech/` + (missed.length ? `  ·  missing: ${missed.join(', ')} (letter badge is shown for these)` : ''));

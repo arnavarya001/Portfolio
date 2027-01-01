@@ -1,0 +1,50 @@
+{
+  "contract": "Show repository names and merged counts only in the open-source highlight and repository cards; remove individual PR titles and rows while preserving the existing theme and add restrained entrance motion.",
+  "targetViewports": ["571x711"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Browser DOM review exposed repository links with merged counts, program headings, live status, loading/error/empty text paths, and no individual PR title rows in the success state."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Narrow render kept repository names and count labels within their cards; the existing responsive layout remains single-column at the mobile breakpoint."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Fetching contributions from GitHub remains available before live data resolves."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "The no merged public pull requests state remains available when the response has no organizations."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The visible GitHub unavailable error path remains unchanged."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Repositories remain grouped correctly even when optional PR detail is not rendered; each repository still exposes its repository link and count."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Live success render showed TOP MERGED REPOSITORIES with Kubescape 16, QuantumBilling 6, and Vehicle Management 5; category cards show repository/count only."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The public open-source section has no permission-gated interaction."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-mobile.txt",
+      "observation": "Rendered mobile state showed the simplified repository-only highlight and preserved theme hierarchy."
+    },
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-motion.txt",
+      "observation": "Source and rendered review confirmed staggered surface/card entrance animations plus a prefers-reduced-motion override."
+    }
+  ]
+}

@@ -3,4 +3,6 @@ dist/
 dist-ssr/
 *.local
 .DS_Store
+server/data/problem-solving-cache.json
+server/data/problem-solving-cache.json.tmp
 

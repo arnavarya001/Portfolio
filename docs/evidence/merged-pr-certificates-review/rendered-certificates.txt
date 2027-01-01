@@ -1,0 +1,9 @@
+Rendered browser review of http://127.0.0.1:5173/#certificates
+
+Observed state:
+- The credentials section renders CREDENTIALS · 04 and 04 CREDENTIALS.
+- Four unique entries render with issuer, date, exact title, description, and View uploaded certificate action.
+- The four entries are Scaler Masterclass, Smart India Hackathon (SIH) 2026, AWS Training & Certification, and MongoDB.
+- The MongoDB entry renders its JPEG preview and both the PDF and Credly credential links.
+- The Scaler card preserves the printed recipient mismatch as “Arnav Singh” in the description.
+- Certificate PDF links point to local public assets and open in a new browser tab/viewer.

@@ -1,0 +1,9 @@
+Rendered browser review of http://127.0.0.1:5173/#open-source
+
+Observed state:
+- The open-source section appears before Problem Solving and Profiles in the main DOM order.
+- The section shows LIVE DATA · GITHUB SEARCH API and the highlighted label MERGED PR HIGHLIGHTS.
+- The live total is rendered as 41 MERGED PRs.
+- The highlight summary renders accepted work across 10 organizations and 10 repositories.
+- Three merged PR cards show repository/organization context, PR titles, and View merged pull request actions.
+- The organization ledger remains below the highlight for the complete grouped contribution view.

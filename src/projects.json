@@ -61,17 +61,17 @@
       "brand": "HELPDESK / SUPPORT",
       "headline": "Ticket overview",
       "rows": [
-        "Account access \u00b7 Open",
-        "Billing question \u00b7 In progress",
-        "Technical issue \u00b7 Resolved"
+        "Account access · Open",
+        "Billing question · In progress",
+        "Technical issue · Resolved"
       ],
       "chips": [
         "Queue",
         "Departments",
         "SLA"
       ],
-      "image": "/projects/helpdesk.jpg",
-      "imageLabel": "Repository-provided thumbnail artwork"
+      "image": "/projects/helpdesk-case-study.webp",
+      "imageLabel": "Helpdesk ticket system login with an illustration of the raise, route and resolve workflow."
     }
   },
   {
@@ -138,8 +138,8 @@
         "Measures",
         "Instructions"
       ],
-      "image": "/projects/mocktail-menu.svg",
-      "imageLabel": "Interactive recipe pad & drinks explorer"
+      "image": "/projects/mocktail-menu-case-study.webp",
+      "imageLabel": "Mocktail Menu recipe browser screenshot with a citrus illustration."
     }
   },
   {
@@ -195,7 +195,7 @@
     },
     "reviewNotes": [
       "Vehicle list/detail GET routes are public in the inspected router and return records that include owner and insurance fields; review exposure before using real fleet data.",
-      "The live page rendered its filters but remained on 'Loading vehicles\u2026' during the check."
+      "The live page rendered its filters but remained on 'Loading vehicles…' during the check."
     ],
     "verification": "Repository tree, README, manifests, vehicle model/controller, auth middleware and routes inspected. Live page opened; API data load not confirmed. README identifies this as a team project.",
     "repoUrl": "https://github.com/arnavarya001/fullstack-backend-frontend",
@@ -213,8 +213,8 @@
         "Status",
         "Insurance"
       ],
-      "image": "/projects/vehicle-management.svg",
-      "imageLabel": "Fleet telemetry & vehicle register"
+      "image": "/projects/vehicle-management-case-study.webp",
+      "imageLabel": "Vehicle Management System showing the actual searchable fleet records."
     }
   },
   {
@@ -272,7 +272,7 @@
     "liveUrl": "https://quickqr-inky.vercel.app/",
     "preview": {
       "brand": "QUICKQR",
-      "headline": "Link \u2192 scannable code",
+      "headline": "Link → scannable code",
       "rows": [
         "Validate a destination URL",
         "Tune contrast and error correction",
@@ -283,8 +283,8 @@
         "SVG",
         "History"
       ],
-      "image": "/projects/quickqr.svg",
-      "imageLabel": "Vector QR Code Studio"
+      "image": "/projects/quickqr-case-study.webp",
+      "imageLabel": "QuickQR showing the actual link editor and generated QR code."
     }
   },
   {
@@ -358,8 +358,8 @@
         "Folders",
         "Storage"
       ],
-      "image": "/projects/cloudgram.svg",
-      "imageLabel": "MTProto Cloud Storage Explorer"
+      "image": "/projects/cloudgram-case-study.webp",
+      "imageLabel": "Cloudgram file storage case study with its Telegram cloud landing page."
     }
   },
   {
@@ -431,8 +431,8 @@
         "Lab in-charge",
         "Admin"
       ],
-      "image": "/projects/lab-equipment.svg",
-      "imageLabel": "Hardware lab asset checkout ledger"
+      "image": "/projects/lab-equipment-case-study.webp",
+      "imageLabel": "Lab equipment issue and return tracker with its actual LabTrack sign-in screen and laboratory glassware illustration."
     }
   },
   {
@@ -506,8 +506,8 @@
         "Zones",
         "Bookings"
       ],
-      "image": "/projects/smart-parking.svg",
-      "imageLabel": "Interactive parking lot grid"
+      "image": "/projects/smart-parking-case-study.webp",
+      "imageLabel": "Parking management and slot booking with the actual login screen and parking bay illustration."
     }
   },
   {
@@ -584,16 +584,16 @@
         "Seats",
         "QR ticket"
       ],
-      "image": "/projects/bookmyshow.svg",
-      "imageLabel": "Cinema theater booking & barcode ticket"
+      "image": "/projects/bookmyshow-case-study.webp",
+      "imageLabel": "BookMyShow cinema booking case study featuring the actual movie listing screen."
     }
   },
   {
     "sourceNumber": 9,
-    "title": "The Guidance \u00b7 BSEB Learning Hub",
+    "title": "The Guidance · BSEB Learning Hub",
     "tagline": "A Bihar Board learning portal presented in Hindi and English.",
     "summary": "The live site presents navigation for syllabus, notes, video lessons, test series, previous papers, daily quizzes and an AI tutor.",
-    "overview": "The homepage opened and exposed a BSEB coaching/board-preparation interface. The listed GitHub repository returned 404, so its framework, APIs, authentication, data model and the behavior behind these links could not be audited.",
+    "overview": "The homepage opened and exposed a BSEB coaching/board-preparation interface. The original repository link returned 404. It has been corrected to the matching The-Guidance repository. Deeper feature behavior has not been audited.",
     "problem": "Students preparing for Bihar Board exams need a single place to reach study material and practice tools.",
     "features": [
       "Observed on the live homepage: syllabus, notes, videos, test series, PYQ papers, daily quiz, AI Guru, login and registration links",
@@ -627,8 +627,8 @@
     "reviewNotes": [
       "Score and tier are provisional and deliberately limited to the visible homepage; no source claims are being inferred from project naming or marketing copy."
     ],
-    "verification": "Live site opened and visible navigation reviewed. GitHub URL returned 404; repository and deeper behavior require verification.",
-    "repoUrl": "https://github.com/arnavarya001/the_guidance",
+    "verification": "Live homepage and matching repository verified for artwork. Deeper feature behavior has not been audited.",
+    "repoUrl": "https://github.com/arnavarya001/The-Guidance",
     "liveUrl": "https://the-guidance.vercel.app/#home",
     "provisional": true,
     "preview": {
@@ -644,16 +644,16 @@
         "Study",
         "Practice"
       ],
-      "image": "/projects/bseb-guidance.svg",
-      "imageLabel": "Bihar Board learning hub & model papers"
+      "image": "/projects/bseb-guidance-case-study.webp",
+      "imageLabel": "The Guidance Bihar Board learning homepage."
     }
   },
   {
     "sourceNumber": 10,
-    "title": "YojanaSetu \u00b7 Sahay Setu",
+    "title": "YojanaSetu · Sahay Setu",
     "tagline": "An explainable scheme-guidance concept for the NSFDC ecosystem.",
     "summary": "A React/TypeScript project combining deterministic scheme checks, EMI calculations, partner routing and an optional AI assistant with cited policy snippets.",
-    "overview": "The source contains an eligibility engine, recommendation/scoring logic, calculator, Leaflet partner routing, multilingual UI and OpenAI tool loop with an offline deterministic fallback. Its current Storage class initializes seeded arrays in process memory, and the README's \u20b93 lakh eligibility description conflicts with \u20b95 lakh statements in the RAG prompt/data.",
+    "overview": "The source contains an eligibility engine, recommendation/scoring logic, calculator, Leaflet partner routing, multilingual UI and OpenAI tool loop with an offline deterministic fallback. Its current Storage class initializes seeded arrays in process memory, and the README's ₹3 lakh eligibility description conflicts with ₹5 lakh statements in the RAG prompt/data.",
     "problem": "Beneficiaries can have trouble finding relevant schemes, understanding preliminary criteria and locating an official channel partner.",
     "features": [
       "Deterministic eligibility criteria with missing-field explanations",
@@ -703,7 +703,7 @@
       "maintainability": 3
     },
     "reviewNotes": [
-      "The README and eligibility comments cite a \u20b93 lakh ceiling while the AI system prompt and RAG data say \u20b95 lakh. This policy mismatch should be resolved before presenting recommendations as reliable.",
+      "The README and eligibility comments cite a ₹3 lakh ceiling while the AI system prompt and RAG data say ₹5 lakh. This policy mismatch should be resolved before presenting recommendations as reliable.",
       "The data store inspected is in-memory, so scheme edits, audit records and conversations are not durable across restarts.",
       "No SIH award claim is made; the README associates the work with problem statement 26092."
     ],
@@ -723,8 +723,8 @@
         "AI assist",
         "Sources"
       ],
-      "image": "/projects/yojanasetu.svg",
-      "imageLabel": "Government schemes eligibility AI navigator"
+      "image": "/projects/yojanasetu-case-study.webp",
+      "imageLabel": "YojanaSetu scheme discovery and eligibility homepage."
     }
   },
   {
@@ -794,8 +794,8 @@
         "Firestore",
         "Ledger"
       ],
-      "image": "/projects/spendsmart.svg",
-      "imageLabel": "Monthly spending trends & transactions"
+      "image": "/projects/spendsmart-case-study.webp",
+      "imageLabel": "SpendSmart expense tracker sign-in screen beside an income and expense illustration."
     }
   },
   {
@@ -866,8 +866,8 @@
         "Subjects",
         "Schedule"
       ],
-      "image": "/projects/studyflow.svg",
-      "imageLabel": "Pomodoro focus timer & sprint board"
+      "image": "/projects/studyflow-case-study.webp",
+      "imageLabel": "StudyFlow task manager sign-in screen beside a checklist illustration."
     }
   },
   {
@@ -935,8 +935,8 @@
         "Search",
         "Weather"
       ],
-      "image": "/projects/weather-station.svg",
-      "imageLabel": "Real-time atmospheric Doppler radar"
+      "image": "/projects/weather-station-case-study.webp",
+      "imageLabel": "Weather Station showing the actual Mumbai temperature, wind and humidity results captured during review."
     }
   },
   {
@@ -1005,8 +1005,8 @@
         "Repos",
         "Public API"
       ],
-      "image": "/projects/github-explorer.svg",
-      "imageLabel": "Developer profile analytics & commit heatmap"
+      "image": "/projects/github-explorer-case-study.webp",
+      "imageLabel": "GitHub Profile Explorer showing Arnav Arya’s public profile and repository results."
     }
   },
   {
@@ -1069,8 +1069,8 @@
         "Keyboard",
         "Theme"
       ],
-      "image": "/projects/calculator.svg",
-      "imageLabel": "Scientific calculator & calculation tape"
+      "image": "/projects/calculator-case-study.webp",
+      "imageLabel": "Calculator displaying 42 in its actual light and dark themes."
     }
   },
   {
@@ -1140,8 +1140,8 @@
         "Next",
         "Shuffle"
       ],
-      "image": "/projects/truck-radio.svg",
-      "imageLabel": "Highway Dhaba FM 98.3 MHz stereo radio"
+      "image": "/projects/truck-radio-case-study.webp",
+      "imageLabel": "Truck Radio showing its actual Hindi playlist interface, with playback disabled for capture."
     }
   },
   {
@@ -1217,8 +1217,8 @@
         "Matches",
         "Chat"
       ],
-      "image": "/projects/zyntra.svg",
-      "imageLabel": "Social vibe matching & chat drawer"
+      "image": "/projects/zyntra-case-study.webp",
+      "imageLabel": "Zyntra discovery homepage in yellow and magenta."
     }
   },
   {
@@ -1289,8 +1289,8 @@
         "Search",
         "Stock in"
       ],
-      "image": "/projects/mobile-store.svg",
-      "imageLabel": "Phone catalog & stock manager"
+      "image": "/projects/mobile-store-case-study.webp",
+      "imageLabel": "Mobile Store Inventory showing the actual browse and add-phone homepage with phone illustrations."
     }
   },
   {
@@ -1362,8 +1362,8 @@
         "Status",
         "Postgres"
       ],
-      "image": "/projects/todo-list.svg",
-      "imageLabel": "Daily engineering task checklist"
+      "image": "/projects/todo-list-case-study.webp",
+      "imageLabel": "ToDo List showing the actual task input and completion controls."
     }
   },
   {
@@ -1429,8 +1429,8 @@
         "Grid",
         "Game loop"
       ],
-      "image": "/projects/snake-game.svg",
-      "imageLabel": "Retro CRT canvas arcade game"
+      "image": "/projects/snake-game-case-study.webp",
+      "imageLabel": "Snake Game showing the actual game board with snake and food."
     }
   },
   {
@@ -1494,8 +1494,8 @@
         "Listings",
         "Contact"
       ],
-      "image": "/projects/dreamhomes.svg",
-      "imageLabel": "Luxury architectural estate portal"
+      "image": "/projects/dreamhomes-case-study.webp",
+      "imageLabel": "DreamHomes housing showcase homepage."
     }
   },
   {
@@ -1569,8 +1569,8 @@
         "Chrome Extension",
         "GitHub API"
       ],
-      "image": "/projects/reporead-ai.svg",
-      "imageLabel": "Chrome extension popup interface"
+      "image": "/projects/reporead-ai-case-study.webp",
+      "imageLabel": "RepoRead AI extension popup inspecting its own GitHub repository, with README illustration."
     }
   }
 ]

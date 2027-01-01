@@ -105,7 +105,7 @@ function Float({ state }) {
   }, []);
   return (
     <div ref={box} className={`rf-float${state.on ? ' on' : ''}`} aria-hidden="true">
-      {state.img && <img src={state.img} alt="" />}
+      {state.img && <img key={state.img} src={state.img} alt={state.alt} />}
       <svg className="rf-badge" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="34" />
         <defs><path id="rf-circ" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs>
@@ -132,7 +132,7 @@ export function HoverRows({ id, title, count, items, color = '#e0214f', aside })
           return (
             <li key={it.title}>
               <Tag className="rf-row" {...props}
-                onMouseEnter={() => fine && setSt({ on: true, img: it.img, label: it.href ? 'VISIT' : 'OPEN' })}>
+                onMouseEnter={() => fine && setSt({ on: true, img: it.img, alt: it.alt, label: it.href ? 'VISIT' : 'OPEN' })}>
                 <span className="rf-row-i">{String(i + 1).padStart(2, '0')}</span>
                 <span className="rf-row-t" style={{ fontSize: `max(20px, min(5.4vw, ${(88 / it.title.length).toFixed(2)}vw))` }}>{it.title}</span>
                 <span className="rf-row-c">{it.meta}</span>
@@ -193,7 +193,7 @@ export function Archive({ projects, onSelect }) {
                   initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
                   <span className="rf-tile-img">
-                    {p.preview?.image ? <img src={p.preview.image} alt="" loading="lazy" /> : <span className="rf-tile-art">{p.title}</span>}
+                    {p.preview?.image ? <img src={p.preview.image} alt={p.preview.imageLabel || p.title} loading="lazy" /> : <span className="rf-tile-art">{p.title}</span>}
                   </span>
                   <span className="rf-tile-cap"><b>{p.title}</b><i>{p.tier ? `${p.tier}-tier · ${p.score}` : 'CV project'}</i></span>
                 </motion.button>

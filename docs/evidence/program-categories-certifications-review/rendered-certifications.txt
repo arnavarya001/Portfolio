@@ -1,0 +1,8 @@
+Rendered browser review of http://127.0.0.1:5173/#certificates
+
+Observed state:
+- The section heading renders “My Certifications” with 04 CREDENTIALS.
+- All four supplied certificates render as two-column credential cards with issuer, issued date, VERIFIED badge, title, and action links.
+- MongoDB renders its recognizable logo, Credly credential ID, Show credential action, and PDF action.
+- The supplied certificate text remains accurate, including the Scaler card's printed recipient name Arnav Singh.
+- PDF actions open the local certificate viewer link without a download attribute.

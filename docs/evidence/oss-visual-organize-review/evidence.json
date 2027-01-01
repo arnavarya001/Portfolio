@@ -1,0 +1,50 @@
+{
+  "contract": "Organize the open-source section so the live PR highlight, LFX/GSoC categories, and Other repositories feel balanced and intentional without changing the existing theme or data.",
+  "targetViewports": ["571x711"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Browser DOM review retained the labelled merged-PR highlight, named program regions, repository links, PR links, and existing section headings."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The narrow render keeps program cards readable in one column; the desktop rule creates a two-card grid only inside the wide Other category, while the mobile breakpoint collapses it back to one column."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "The existing GitHub loading message remains in the component before the live response resolves."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "The existing no-merged-PR message remains available when there are no organizations."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The existing GitHub error message remains available when the request fails."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Unmapped repositories still render in Other Open Source Work, with each available PR link preserved."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Live render showed the 41-PR highlight, LFX and GSoC category columns, and the reorganized Other category while preserving repository counts."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "This public portfolio section has no permission-gated interaction."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-mobile.txt",
+      "observation": "Mobile render kept the open-source heading and highlight hierarchy clear and safely stacked the category cards."
+    },
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-layout-notes.txt",
+      "observation": "Desktop layout rule review confirms the Other category receives two equal internal cards, eliminating the previous oversized stacked block; the mobile media rule restores one column."
+    }
+  ]
+}

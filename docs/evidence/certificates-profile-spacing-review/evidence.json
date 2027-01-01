@@ -1,0 +1,45 @@
+{
+  "contract": "Improve vertical spacing between the certificate grid and the following Where I practice section without changing the rest of the portfolio rhythm.",
+  "targetViewports": ["987x711"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "The existing certificate links and profile links remain keyboard-focusable with visible focus styling inherited from the portfolio."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The spacing override is scoped to the certificates-to-profiles boundary and uses a responsive clamp value, so other section spacing and narrow layouts remain unchanged."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "not-applicable",
+      "reason": "This change only adjusts static section spacing; it does not change data loading."
+    },
+    "empty": {
+      "status": "not-applicable",
+      "reason": "This change only adjusts static section spacing; it does not change empty content behavior."
+    },
+    "error": {
+      "status": "not-applicable",
+      "reason": "This change only adjusts static section spacing; it does not change error behavior."
+    },
+    "partial": {
+      "status": "not-applicable",
+      "reason": "This change only adjusts static section spacing; it does not change partial data behavior."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Browser review showed the certificate cards ending cleanly before the Where I practice heading, with a reduced intentional gap and no overlap."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The portfolio sections are public and have no permission-gated state."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "987x711",
+      "artifact": "rendered-spacing.txt",
+      "observation": "Rendered review showed the final certificate row, a balanced section gap, and the Where I practice heading/first row entering the same viewport without excess empty space."
+    }
+  ]
+}

@@ -1,20 +1,5 @@
 import React from 'react';
 
-const TECH_ITEMS = [
-  'FULL STACK ARCHITECTURE',
-  'AI & RAG WORKFLOWS',
-  'REACT 19',
-  'NODE.JS & EXPRESS 5',
-  'MONGODB',
-  'C++ STL & ALGORITHMS',
-  'VECTOR DATABASES',
-  'TAILWIND CSS',
-  'REST APIS & JWT',
-  'LANGCHAIN PIPELINES',
-  'SYSTEM DESIGN',
-  'DOCKER & CI/CD',
-];
-
 const MANIFESTO_ITEMS = [
   '“LEARNING BY BUILDING”',
   '“CURIOSITY IS THE FIRST COMMIT”',
@@ -26,38 +11,32 @@ const MANIFESTO_ITEMS = [
 
 export default function KineticMarquee({
   type = 'tech',
+  skills = [],
   direction = 'left',
   speed = 'normal',
   className = '',
 }) {
-  const items = type === 'manifesto' ? MANIFESTO_ITEMS : TECH_ITEMS;
-  // Duplicate array 3 times for seamless 100% looping
-  const repeated = [...items, ...items, ...items];
+  const items = type === 'manifesto' ? MANIFESTO_ITEMS : skills;
+  if (!items.length) return null;
 
   return (
     <div
       className={`kinetic-marquee-wrapper marquee-dir-${direction} marquee-speed-${speed} ${
         type === 'manifesto' ? 'marquee-manifesto' : 'marquee-tech'
       } ${className}`}
-      aria-hidden="true"
+      aria-hidden={type === 'manifesto' || undefined}
     >
       <div className="kinetic-marquee-track">
-        <div className="kinetic-marquee-group">
-          {repeated.map((text, idx) => (
-            <span className="kinetic-marquee-item" key={`${text}-${idx}`}>
-              <span className="marquee-text">{text}</span>
-              <span className="marquee-sep">✦</span>
-            </span>
-          ))}
-        </div>
-        <div className="kinetic-marquee-group" aria-hidden="true">
-          {repeated.map((text, idx) => (
-            <span className="kinetic-marquee-item" key={`dup-${text}-${idx}`}>
-              <span className="marquee-text">{text}</span>
-              <span className="marquee-sep">✦</span>
-            </span>
-          ))}
-        </div>
+        {[false, true].map((duplicate) => (
+          <div className="kinetic-marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+            {items.map((text) => (
+              <span className="kinetic-marquee-item" key={text}>
+                <span className="marquee-text">{text}</span>
+                <span className="marquee-sep" aria-hidden="true">✦</span>
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );

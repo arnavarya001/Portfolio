@@ -1,0 +1,50 @@
+{
+  "contract": "Portfolio open-source and certificate sections should follow the supplied reference hierarchy: program-grouped LFX/GSoC contribution columns with visible merged counts and repository cards, plus a clean My Certifications credential-card grid using the existing portfolio theme.",
+  "targetViewports": ["571x711"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Browser DOM review exposed named program regions, headings, repository links, PR links, certificate issuer/date text, named certificate actions, MongoDB alt text, and credential ID text."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The narrow browser render showed the open-source title, total pill, and LFX program header fitting within the viewport; explicit narrow CSS rules collapse program and certificate grids to one column and keep card actions wrapping safely."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "The existing Fetching contributions from GitHub state remains visible before live API data resolves."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "The open-source component retains a No merged public pull requests found yet state when no program groups are available."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The open-source component retains its visible GitHub unavailable error state."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Unmapped repositories render in Other Open Source Work, and certificates remain usable when optional credential IDs or secondary PDF links are absent."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Live render showed LFX, GSOC, and Other groups plus four certification cards with their actions."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The reviewed public sections do not add a permission-gated interaction."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-open-source.txt",
+      "observation": "Categorized live contribution layout rendered with LFX, GSOC, and fallback open-source groups, merged counts, repository cards, and PR links."
+    },
+    {
+      "viewport": "571x711",
+      "artifact": "rendered-certifications.txt",
+      "observation": "My Certifications rendered as credential cards with issuer/date/status hierarchy and working credential/PDF actions."
+    }
+  ]
+}

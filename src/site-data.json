@@ -1,0 +1,136 @@
+{
+  "profile": {
+    "name": "Arnav Arya",
+    "roleKicker": "FULL STACK DEVELOPER & AI ENTHUSIAST",
+    "heroKicker": "Curious mind. Intentional builder.",
+    "heroIntro": "I love building meaningful digital experiences, exploring artificial intelligence, and turning creative ideas into real-world products.",
+    "location": "Delhi, India",
+    "status": "Open to roles",
+    "roles": ["Full Stack Developer", "Software Engineer", "AI / ML Engineer"],
+    "aboutLead": "I'm a computer science student who learns by building. I like taking an idea from a first sketch all the way to working code, with solid backends, clear interfaces and a little AI where it genuinely helps.",
+    "education": "B.Tech, Computer Science Engineering (Artificial Intelligence & Machine Learning)",
+    "educationMeta": "Mirai School of Technology · 2025 — 2029",
+    "focus": "Full stack web · AI & RAG workflows · Data structures & algorithms",
+    "approach": "Learning by building",
+    "builtSoFar": "projects, from MERN apps to Android",
+    "profileImage": "/arnav.jpg",
+    "resumeUrl": "/resume.pdf",
+    "email": "arnavarya2004@gmail.com",
+    "githubUrl": "https://github.com/arnavarya001",
+    "githubUsername": "arnavarya001",
+    "linkedinUrl": "https://www.linkedin.com/in/arnav-arya-9516b5306/"
+  },
+  "aboutStory": [
+    { "t": "Learning by building", "d": "I'm pursuing a B.Tech in Computer Science Engineering (Artificial Intelligence & Machine Learning) at Mirai School of Technology, while learning by building and staying curious about what technology can make possible." },
+    { "t": "Full stack + AI", "d": "I'm especially interested in full stack development and AI: how solid systems and thoughtful interfaces can turn a promising idea into something people can use." },
+    { "t": "Build with care", "d": "My approach is simple: understand the problem, keep the experience clear, and build with care. I enjoy exploring a question from the first sketch through the code that brings it to life." }
+  ],
+  "skills": [
+    { "title": "Languages", "number": "01", "icon": "CodeXml", "items": ["C++", "C", "Python", "JavaScript", "Kotlin", "STL", "Data Structures & Algorithms"] },
+    { "title": "Frontend", "number": "02", "icon": "Code2", "items": ["HTML5", "CSS3", "React.js", "Tailwind CSS", "EJS", "Responsive UI design"] },
+    { "title": "Backend & Database", "number": "03", "icon": "Terminal", "items": ["Node.js", "Express.js", "MongoDB", "REST APIs", "RESTful routing", "CRUD Operations", "Schema design", "Database connectivity", "JWT"] },
+    { "title": "Data & Python", "number": "04", "icon": "BrainCircuit", "items": ["NumPy", "Pandas", "Matplotlib", "Seaborn"] },
+    { "title": "AI", "number": "05", "icon": "BrainCircuit", "items": ["LangChain", "RAG", "Prompt engineering", "Vector databases"] },
+    { "title": "Tools", "number": "06", "icon": "Layers3", "items": ["Git", "GitHub", "VS Code"] }
+  ],
+  "profiles": [
+    { "name": "GitHub", "handle": "@arnavarya001", "description": "Projects, experiments and the code behind them.", "href": "https://github.com/arnavarya001", "icon": "Github" },
+    { "name": "LeetCode", "handle": "arnav_arya", "description": "A place to practice patterns and sharpen problem solving.", "href": "https://leetcode.com/u/arnav_arya/", "icon": "CodeXml" },
+    { "name": "CodeChef", "handle": "rag_bees_16", "description": "Contests, division stars, and competitive algorithmic challenges.", "href": "https://www.codechef.com/users/rag_bees_16", "icon": "ChefHat" },
+    { "name": "HackerRank", "handle": "singharnav5577", "description": "Problem solving badges, domains, and skill certifications.", "href": "https://www.hackerrank.com/profile/singharnav5577", "icon": "Award" },
+    { "name": "Codeforces", "handle": "arnav_arya1", "description": "Competitive programming rounds and rating practice.", "href": "https://codeforces.com/profile/arnav_arya1", "icon": "Terminal" }
+  ],
+  "techStack": {
+    "label": "[ TECH STACK ]",
+    "summary": "EVERYTHING I'VE LEARNED · {count}"
+  },
+  "openSource": {
+    "eyebrow": "OPEN SOURCE · LIVE FROM GITHUB",
+    "title": "Contributions in the",
+    "accent": "open.",
+    "description": "Merged pull requests, grouped by the organizations and repositories that accepted the work.",
+    "totalLabel": "MERGED PRs",
+    "repositoryLabel": "REPOSITORIES",
+    "viewLabel": "View repository",
+    "lfxOrganizations": ["kubescape", "kubernetes-sigs", "mindersec"],
+    "gsocOrganizations": ["sympy", "sugarlabs", "stdlib-js", "rapid7", "zulip"],
+    "lfxRepositories": ["kubescape/kubescape", "kubernetes-sigs/headlamp", "mindersec/minder"],
+    "gsocRepositories": ["rapid7/metasploit-framework", "arnavarya001/zulip", "stdlib-js/stdlib", "sympy/sympy", "sugarlabs/musicblocks"]
+  },
+  "certificatesCopy": {
+    "eyebrow": "CREDENTIALS · 04",
+    "title": "My",
+    "accent": "Certifications",
+    "description": "Verified credentials and certificates from the platforms and programs I have completed."
+  },
+  "siteCopy": {
+    "brandTagline": "Developer · AI enthusiast",
+    "warpBefore": "Idea // Interface",
+    "warpAfter": "Impact",
+    "profilesTitle": "Where I practice",
+    "signLeft": "Got a project?",
+    "signRight": "Say hello",
+    "contactEyebrow": "OPEN A CONVERSATION",
+    "contactStep": "06 / LET'S MAKE IT REAL",
+    "contactTitle": "Have an ambitious idea?",
+    "contactAccent": "Let's build.",
+    "contactDescription": "Have a project, a challenge, or an engineering role to explore? I'd love to connect and build something extraordinary.",
+    "footerNote": "Built with curiosity, one detail at a time."
+  },
+  "certificates": [
+    {
+      "id": "scaler-masterclass-rag-agents-2026",
+      "title": "Understand RAG vs AI Agents vs Agentic AI",
+      "issuer": "Scaler Masterclass",
+      "date": "27 May 2026",
+      "description": "Certificate of participation and upskilling. Printed recipient name: Arnav Singh.",
+      "fileUrl": "/uploads/certificates/scaler-masterclass-rag-agents-2026.pdf",
+      "fileType": "application/pdf",
+      "fileName": "Scaler_Masterclass_Certificate_Arnav_Arya.pdf",
+      "published": true
+    },
+    {
+      "id": "smart-india-hackathon-sih-2026",
+      "title": "Smart India Hackathon (SIH) 2026 — Internal Selection Round",
+      "issuer": "TechFusion · HIET",
+      "date": "25 August 2026",
+      "description": "Participation certificate for Team Neural Nexus, organized by TechFusion at Hi-Tech Institute of Engineering and Technology, Ghaziabad, powered by Sunstone.",
+      "fileUrl": "/uploads/certificates/smart-india-hackathon-sih-2026.pdf",
+      "fileType": "application/pdf",
+      "fileName": "Smart_India_Hackathon_Certificate_Arnav_Arya.pdf",
+      "published": true
+    },
+    {
+      "id": "aws-cloud-practitioner-essentials-2026",
+      "title": "AWS Cloud Practitioner Essentials",
+      "issuer": "AWS Training & Certification",
+      "date": "10 September 2026",
+      "description": "Completion certificate awarded to Arnav Arya.",
+      "fileUrl": "/uploads/certificates/aws-cloud-practitioner-essentials-2026.pdf",
+      "fileType": "application/pdf",
+      "fileName": "AWS_Cloud_Practitioner_Certificate_Arnav_Arya.pdf",
+      "published": true
+    },
+    {
+      "id": "mongodb-crud-operations-2026",
+      "title": "CRUD Operations in MongoDB",
+      "issuer": "MongoDB",
+      "date": "18 June 2026",
+      "description": "MongoDB Skill certificate for completing CRUD Operations in MongoDB.",
+      "credentialId": "6e9eaacb-72c3-488f-9bd0-3cae12f5155e",
+      "url": "https://www.credly.com/badges/6e9eaacb-72c3-488f-9bd0-3cae12f5155e",
+      "image": "/uploads/certificates/mongodb-crud-operations-preview.jpeg",
+      "fileUrl": "/uploads/certificates/mongodb-crud-operations-2026.pdf",
+      "fileType": "application/pdf",
+      "fileName": "MongoDB_Certificate_Arnav_Arya.pdf",
+      "published": true
+    }
+  ],
+  "contributions": { "enabled": true, "showOnPortfolio": true },
+  "experience": {
+    "educationDate": "2025 — 2029",
+    "educationFoot": "UNDERGRADUATE STUDIES",
+    "experienceTitle": "Room for what's next.",
+    "experienceDescription": "Internships, hackathons, workshops and practical experiences will find a place here as they take shape."
+  }
+}

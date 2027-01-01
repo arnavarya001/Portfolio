@@ -1,0 +1,6 @@
+Certification order visual review — 571x711
+
+Problem Solving appears first.
+My Certifications appears next with CREDENTIALS · 04 and four credential cards.
+Where I practice appears after My Certifications.
+Certificate actions: View certificate for Scaler, Smart India Hackathon, and AWS; Show credential and PDF for MongoDB.

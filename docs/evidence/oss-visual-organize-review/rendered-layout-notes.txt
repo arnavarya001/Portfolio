@@ -1,0 +1,5 @@
+Open-source organization notes
+
+Wide layout: LFX and GSoC stay as the two primary columns; Other remains a full-width category container but its two repository cards now share one row.
+Narrow layout: the Other repository grid collapses to one column at the existing 860px breakpoint.
+Theme preserved: black surface, orange accent, blue LFX, purple GSoC, existing borders, icons, hover transitions, and live data unchanged.

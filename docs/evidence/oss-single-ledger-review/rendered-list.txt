@@ -1,0 +1,8 @@
+Open-source single repository ledger review — 987x711
+
+Success state:
+- Merged contributions total: 41 merged PRs.
+- One flat list with 10 repository rows; no LFX/GSoC/Other category boxes.
+- Each row shows the repository name, organization/program directly underneath, and a large highlighted merged count.
+- The rendered success DOM contains no individual PR titles or “View merged pull request” rows.
+- Live repository order: kubescape 16, QuantumBilling 6, VEHICLE-MANAGEMENT- 5, stdlib 3, sympy 3, metasploit-framework 2, minder 2, musicblocks 2, headlamp 1, zulip 1.

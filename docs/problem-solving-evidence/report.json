@@ -1,0 +1,25 @@
+{
+  "contract": "../problem-solving-design.md: editable public stats in the existing black/orange portfolio, correctly scoped ranks, independent source failures, five-minute refresh, and responsive platform panels.",
+  "targetViewports": ["1440x900", "390x844"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Verified headings, named source-profile links, labeled admin inputs and checkboxes, native keyboard-operable disclosure controls, and solid visible focus when tabbing from Refresh stats to Open LeetCode profile. Dynamic loading feedback uses a live status region. Reduced-motion CSS disables section transitions and animation."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered at actual innerWidth/innerHeight 1440x900 and 390x844. Desktop uses two columns; mobile panels stack with 356px content width. Document scrollWidth did not exceed the viewport at either size. Inspected heading wrapping, source metrics, mobile navigation, and desktop contest histories."
+  },
+  "contentStates": {
+    "loading": {"status": "pass", "evidence": "Observed four stable placeholder panels, Syncing profiles text, disabled refresh action, and em dashes before the initial live response."},
+    "empty": {"status": "pass", "evidence": "Used unsaved admin previews with blank handles and with all four platforms disabled. Blank handles show Handle not set; no enabled platforms shows No platforms connected yet with admin setup guidance. The public saved settings were retained."},
+    "error": {"status": "pass", "evidence": "Previewed a nonexistent LeetCode handle. The source panel showed Profile was not found or is private and Unable to sync, with a profile link and no invented zero. Fixed and rechecked the missing-metrics rendering case."},
+    "partial": {"status": "pass", "evidence": "With LeetCode disconnected, the preview kept HackerRank, Codeforces and CodeChef stats and showed a partial total of 75 from three sources. Repeated with a nonexistent LeetCode handle; the remaining platforms stayed usable. Unit tests verify stale-data timestamps and persisted fallback."},
+    "success": {"status": "pass", "evidence": "All four live providers returned usable data: 132 LeetCode, 2 HackerRank public track solves, 8 unique Codeforces accepted problems, and 65 CodeChef problems. Verified 207 aggregate reported solves, rank labels, difficulty breakdown, rating graphs, expandable contest results, admin preview and settings save."},
+    "permission": {"status": "pass", "evidence": "Signed into local admin and saved the existing real handles through the dedicated Problem solving tab. An unauthenticated POST to the preview endpoint returned 401; public GET remained readable."}
+  },
+  "renderedEvidence": [
+    {"viewport": "1440x900", "artifact": "desktop.jpg", "observation": "Black/orange editorial section with heading, aggregate count, refresh action and first two platform panels."},
+    {"viewport": "1440x900", "artifact": "desktop-platforms.jpg", "observation": "Codeforces and CodeChef panels show solved counts, scoped ratings/ranks, breakdowns, rating history lines and contest disclosures."},
+    {"viewport": "390x844", "artifact": "mobile.jpg", "observation": "Single-column layout; heading wraps within viewport, refresh fits beside total, and LeetCode metrics remain legible."}
+  ]
+}

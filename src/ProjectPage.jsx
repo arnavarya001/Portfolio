@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -158,8 +158,28 @@ function IframePreview({ url, title }) {
   );
 }
 
+function Reveal({ children, className = '', delay = 0 }) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 28, filter: 'blur(8px)' }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.02, margin: '-24px' }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export function ProjectPage({ project, onBack }) {
   const topRef = useRef(null);
+  const { scrollYProgress } = useScroll();
+  const reduceMotion = useReducedMotion();
+  const heroImageY = useTransform(scrollYProgress, [0, 0.18], [0, 42]);
+  const heroImageRotate = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -181,6 +201,7 @@ export function ProjectPage({ project, onBack }) {
   const tc = tierColor[project.tier] || '#ffd700';
 
   const technologyEntries = Object.entries(project.technology || {});
+  const isDownload = /\.zip(?:$|[?#])/i.test(project.liveUrl || '');
   const techStack = project.technologies || [];
 
   return (
@@ -192,6 +213,12 @@ export function ProjectPage({ project, onBack }) {
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       ref={topRef}
     >
+      <motion.div
+        className="pp-scroll-progress"
+        style={{ scaleX: scrollYProgress }}
+        aria-hidden="true"
+      />
+
       {/* ── Top Floating Navigation Bar ───────────────────────────────── */}
       <header className="pp-topbar">
         <div className="pp-topbar-inner">
@@ -228,7 +255,7 @@ export function ProjectPage({ project, onBack }) {
                 className="pp-action-link pp-action-primary"
               >
                 <ExternalLink size={15} />
-                <span>Live Demo</span>
+                <span>{isDownload ? 'Download ZIP' : 'Live Demo'}</span>
                 <ArrowUpRight size={13} />
               </a>
             )}
@@ -282,11 +309,20 @@ export function ProjectPage({ project, onBack }) {
             {/* Giant Title */}
             <motion.h1
               className="pp-title"
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              initial={reduceMotion ? false : { opacity: 1 }}
+              animate={{ opacity: 1 }}
             >
-              {project.title}
+              {project.title.split(/\s+/).map((word, idx) => (
+                <span className="pp-title-word" key={`${word}-${idx}`}>
+                  <motion.span
+                    initial={reduceMotion ? false : { opacity: 0, y: '112%' }}
+                    animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                    transition={{ duration: 0.62, delay: 0.04 * idx, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
             </motion.h1>
 
             {/* Tagline / Subtitle */}
@@ -314,7 +350,7 @@ export function ProjectPage({ project, onBack }) {
                   className="pp-hero-btn pp-hero-btn-primary"
                 >
                   <ExternalLink size={16} />
-                  <span>Launch Live Deployment</span>
+                  <span>{isDownload ? 'Download ZIP' : 'Launch Live Deployment'}</span>
                   <ArrowUpRight size={14} />
                 </a>
               )}
@@ -340,6 +376,7 @@ export function ProjectPage({ project, onBack }) {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              style={{ y: reduceMotion ? 0 : heroImageY, rotate: reduceMotion ? 0 : heroImageRotate }}
             >
               <div className="pp-mockup-frame">
                 <div className="pp-mockup-bar">
@@ -355,7 +392,7 @@ export function ProjectPage({ project, onBack }) {
                 <div className="pp-mockup-body">
                   <img
                     src={project.preview.image}
-                    alt={`${project.title} preview`}
+                    alt={project.preview.imageLabel || project.title}
                     className="pp-mockup-img"
                   />
                   {project.preview.imageLabel && (
@@ -371,7 +408,8 @@ export function ProjectPage({ project, onBack }) {
 
         {/* ── TECHNICAL ARCHITECTURE (PROMINENT LARGE SHOWCASE) ───────── */}
         {technologyEntries.length > 0 && (
-          <section className="pp-showcase-section pp-arch-showcase">
+          <Reveal className="pp-reveal-section">
+            <section className="pp-showcase-section pp-arch-showcase">
             <div className="pp-section-header">
               <div className="pp-section-badge">
                 <Cpu size={14} />
@@ -416,12 +454,14 @@ export function ProjectPage({ project, onBack }) {
                 );
               })}
             </div>
-          </section>
+            </section>
+          </Reveal>
         )}
 
         {/* ── CONFIRMED STACK & TOOLS (PROMINENT LARGE SHOWCASE) ──────── */}
         {techStack.length > 0 && (
-          <section className="pp-showcase-section pp-stack-showcase">
+          <Reveal className="pp-reveal-section" delay={0.04}>
+            <section className="pp-showcase-section pp-stack-showcase">
             <div className="pp-section-header">
               <div className="pp-section-badge">
                 <CodeXml size={14} />
@@ -451,11 +491,13 @@ export function ProjectPage({ project, onBack }) {
                 </motion.div>
               ))}
             </div>
-          </section>
+            </section>
+          </Reveal>
         )}
 
         {/* ── EDITORIAL CONTENT & DETAILS ─────────────────────────────── */}
-        <div className="pp-editorial-layout">
+        <Reveal className="pp-reveal-section" delay={0.06}>
+          <div className="pp-editorial-layout">
 
           {/* LEFT: In-depth narrative & notes */}
           <div className="pp-editorial-col-left">
@@ -615,11 +657,13 @@ export function ProjectPage({ project, onBack }) {
               </section>
             )}
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         {/* ── LIVE INTERACTIVE EMBED (IF AVAILABLE) ───────────────────── */}
-        {project.liveUrl && (
-          <section className="pp-showcase-section pp-embed-showcase">
+        {project.liveUrl && !isDownload && (
+          <Reveal className="pp-reveal-section" delay={0.04}>
+            <section className="pp-showcase-section pp-embed-showcase">
             <div className="pp-section-header">
               <div className="pp-section-badge">
                 <Laptop size={14} />
@@ -631,11 +675,13 @@ export function ProjectPage({ project, onBack }) {
               </p>
             </div>
             <IframePreview url={project.liveUrl} title={project.title} />
-          </section>
+            </section>
+          </Reveal>
         )}
 
         {/* ── BOTTOM RETURN BAR ───────────────────────────────────────── */}
-        <section className="pp-footer-nav">
+        <Reveal className="pp-reveal-section" delay={0.08}>
+          <section className="pp-footer-nav">
           <button type="button" className="pp-back pp-back-lg" onClick={onBack}>
             <ArrowLeft size={18} />
             <span>Back to All Work</span>
@@ -662,12 +708,13 @@ export function ProjectPage({ project, onBack }) {
                 className="pp-action-link pp-action-primary"
               >
                 <ExternalLink size={15} />
-                <span>Live Site</span>
+                <span>{isDownload ? 'Download ZIP' : 'Live Site'}</span>
                 <ArrowUpRight size={13} />
               </a>
             )}
           </div>
-        </section>
+          </section>
+        </Reveal>
 
       </main>
     </motion.div>

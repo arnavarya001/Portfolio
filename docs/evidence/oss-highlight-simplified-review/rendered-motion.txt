@@ -1,0 +1,5 @@
+Motion review
+
+The highlight surface, repository cards, and program columns use short staggered translate/fade entrances.
+Hover remains restrained with a small lift and accent border.
+prefers-reduced-motion disables the new entrance animations.

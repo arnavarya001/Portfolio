@@ -1,0 +1,7 @@
+Certificates-to-profiles spacing review — 987x711
+
+- Four certificate cards remain in the existing two-column grid.
+- The certificate section ends cleanly before the profiles section begins.
+- The Where I practice heading now sits closer to the certificate grid with a deliberate responsive gap.
+- The heading-to-first-profile-row spacing is reduced to a compact, readable rhythm.
+- The change is scoped to the adjacent certificates/profile boundary.

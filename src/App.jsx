@@ -1,31 +1,32 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { scoredProjects, allProjectsWithScores } from './PortfolioProjects.jsx';
 import { ProjectPage, slugify } from './ProjectPage.jsx';
+import { buildProjectCollections, fallbackProjects } from './projectData.js';
+import { fallbackSettings, normalizeSettings } from './siteData.js';
 import PortraitFlyThrough from './PortraitFlyThrough.jsx';
+import OpenSourceContributions from './OpenSourceContributions.jsx';
+import ProblemSolvingSection from './ProblemSolvingSection.jsx';
+import CertificatesSection from './CertificatesSection.jsx';
 import FilmGrain from './FilmGrain.jsx';
 import KineticMarquee from './KineticMarquee.jsx';
 import TiltCard from './TiltCard.jsx';
 import WithHoneyBento from './WithHoneyBento.jsx';
 import EngineeringProcess from './EngineeringProcess.jsx';
 import AboutProfile from './AboutProfile.jsx';
+import { buildTechStack } from './techData.js';
 import TechStack from './TechStack.jsx';
-import { Picker, Warp, HoverRows, Rules, Archive, SignBar, Wordmark, CornerBadge } from './Refs.jsx';
+import { Picker, Warp, HoverRows, Archive, SignBar, Wordmark, CornerBadge } from './Refs.jsx';
 import {
   ArrowDown,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Award,
-  BrainCircuit,
   Check,
   ChefHat,
-  Code2,
   CodeXml,
   Copy,
   Github,
-  GraduationCap,
-  Layers3,
   Linkedin,
   Loader2,
   Menu,
@@ -39,7 +40,8 @@ const navItems = [
   ['Home', 'home'],
   ['About', 'about'],
   ['Work', 'projects'],
-  ['Toolkit', 'skills'],
+  ['Tech stack', 'tech-stack'],
+  ['Problem solving', 'problem-solving'],
   ['Profiles', 'profiles'],
   ['Contact', 'contact'],
 ];
@@ -51,45 +53,6 @@ const pickerItems = [
 ];
 
 const roles = ['Full Stack Developer', 'AI Enthusiast', 'Creative Problem Solver'];
-
-const skills = [
-  {
-    title: 'Languages',
-    number: '01',
-    icon: CodeXml,
-    items: ['C++', 'C', 'Python', 'JavaScript', 'Kotlin', 'STL'],
-  },
-  {
-    title: 'Frontend',
-    number: '02',
-    icon: Code2,
-    items: ['HTML5', 'CSS3', 'React.js', 'Tailwind CSS', 'EJS', 'Responsive UI design'],
-  },
-  {
-    title: 'Backend',
-    number: '03',
-    icon: Terminal,
-    items: ['Node.js', 'Express.js', 'REST APIs', 'RESTful routing', 'CRUD operations', 'JWT'],
-  },
-  {
-    title: 'Database',
-    number: '04',
-    icon: Layers3,
-    items: ['MongoDB', 'Schema design', 'Database connectivity'],
-  },
-  {
-    title: 'Data & AI',
-    number: '05',
-    icon: BrainCircuit,
-    items: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'LangChain', 'RAG', 'Prompt Engineering', 'Vector Databases'],
-  },
-  {
-    title: 'Tools',
-    number: '06',
-    icon: Layers3,
-    items: ['Git', 'GitHub', 'VS Code'],
-  },
-];
 
 const profiles = [
   {
@@ -160,21 +123,21 @@ function SectionHeading({ eyebrow, title, accent, description, id }) {
   );
 }
 
-function Brand({ footer = false }) {
+function Brand({ footer = false, profile = {}, copy = {} }) {
   return (
-    <a className={`brand${footer ? ' brand-footer' : ''}`} href="#home" aria-label="Arnav Arya, home">
+    <a className={`brand${footer ? ' brand-footer' : ''}`} href="#home" aria-label={`${profile.name || 'Arnav Arya'}, home`}>
       <span className="brand-mark">aa<span>.</span></span>
-      <span className="brand-name">Arnav Arya<span>Developer · AI enthusiast</span></span>
+      <span className="brand-name">{profile.name || 'Arnav Arya'}<span>{copy.brandTagline || 'Developer · AI enthusiast'}</span></span>
     </a>
   );
 }
 
-function Header({ activeSection, menuOpen, setMenuOpen, theme, toggleTheme }) {
+function Header({ activeSection, menuOpen, setMenuOpen, theme, toggleTheme, resumeUrl = '/resume.pdf', profile = {}, copy = {} }) {
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">Skip to content</a>
       <nav className="nav-shell" aria-label="Main navigation">
-        <Brand />
+        <Brand profile={profile} copy={copy} />
         <div id="mobile-navigation" className={`nav-links${menuOpen ? ' is-open' : ''}`}>
           {navItems.map(([label, id]) => (
             <a
@@ -198,8 +161,8 @@ function Header({ activeSection, menuOpen, setMenuOpen, theme, toggleTheme }) {
           >
             {theme === 'dark' ? <Sun size={17} strokeWidth={1.8} /> : <Moon size={17} strokeWidth={1.8} />}
           </button>
-          <a className="nav-resume" href="/resume.pdf" download>
-            <span>Resume</span><ArrowDown size={14} strokeWidth={1.8} />
+          <a className="nav-resume" href={resumeUrl} target="_blank" rel="noreferrer">
+            <span>Resume</span><ArrowUpRight size={14} strokeWidth={1.8} />
           </a>
           <button
             className="menu-toggle"
@@ -217,15 +180,16 @@ function Header({ activeSection, menuOpen, setMenuOpen, theme, toggleTheme }) {
   );
 }
 
-function Hero({ reduceMotion }) {
+function Hero({ reduceMotion, profile = {} }) {
   const [roleIndex, setRoleIndex] = useState(0);
   const heroRef = useRef(null);
+  const activeRoles = profile.roles?.length ? profile.roles : roles;
 
   useEffect(() => {
     if (reduceMotion) return undefined;
-    const timer = window.setInterval(() => setRoleIndex((index) => (index + 1) % roles.length), 3200);
+    const timer = window.setInterval(() => setRoleIndex((index) => (index + 1) % activeRoles.length), 3200);
     return () => window.clearInterval(timer);
-  }, [reduceMotion]);
+  }, [reduceMotion, activeRoles.length]);
 
   useEffect(() => {
     if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return undefined;
@@ -259,30 +223,30 @@ function Hero({ reduceMotion }) {
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-copy">
         <Reveal className="hero-copy-inner" delay={0.08}>
-          <div className="hero-kicker"><span className="status-pip" /> Curious mind. Intentional builder.</div>
+          <div className="hero-kicker"><span className="status-pip" /> {profile.heroKicker || 'Curious mind. Intentional builder.'}</div>
           <h1 id="hero-title">
             Hi, I&apos;m<br />
-            <span className="hero-name">Arnav Arya<span className="hero-period">.</span></span>
+            <span className="hero-name">{profile.name || 'Arnav Arya'}<span className="hero-period">.</span></span>
           </h1>
           <div className="role-line">
             <span className="role-prefix">I work as a</span>
             <span className="role-ticker" aria-hidden="true">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
-                  key={roles[roleIndex]}
+                  key={activeRoles[roleIndex % activeRoles.length]}
                   initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
                   transition={{ duration: reduceMotion ? 0 : 0.35 }}
                 >
-                  {roles[roleIndex]}
+                  {activeRoles[roleIndex % activeRoles.length]}
                 </motion.span>
               </AnimatePresence>
             </span>
             <span className="sr-only">Full Stack Developer, AI Enthusiast, and Creative Problem Solver</span>
           </div>
           <p className="hero-intro">
-            I love building meaningful digital experiences, exploring artificial intelligence, and turning creative ideas into real-world products.
+            {profile.heroIntro || 'I love building meaningful digital experiences, exploring artificial intelligence, and turning creative ideas into real-world products.'}
           </p>
           <div className="hero-actions">
             <a className="button button-primary magnetic" href="#projects" data-magnetic>
@@ -293,8 +257,8 @@ function Hero({ reduceMotion }) {
             </a>
           </div>
           <div className="hero-meta">
-            <div className="hero-meta-block"><span>APPROACH</span><strong>Learning by building</strong></div>
-            <div className="hero-meta-block"><span>FOCUSING ON</span><strong>Full stack + AI</strong></div>
+            <div className="hero-meta-block"><span>APPROACH</span><strong>{profile.approach || 'Learning by building'}</strong></div>
+            <div className="hero-meta-block"><span>FOCUSING ON</span><strong>{profile.focus || 'Full stack + AI'}</strong></div>
           </div>
         </Reveal>
       </div>
@@ -338,7 +302,7 @@ function About() {
           <p className="copy-large">I&apos;m pursuing a B.Tech in Computer Science Engineering (Artificial Intelligence &amp; Machine Learning) at Mirai School of Technology, while learning by building and staying curious about what technology can make possible.</p>
           <p>I&apos;m especially interested in full stack development and AI: how solid systems and thoughtful interfaces can turn a promising idea into something people can use.</p>
           <p>My approach is simple: understand the problem, keep the experience clear, and build with care. I enjoy exploring a question from the first sketch through the code that brings it to life.</p>
-          <a href="#skills" className="text-link">A few things I work with <ArrowRight size={15} /></a>
+          <a href="#tech-stack" className="text-link">A few things I work with <ArrowRight size={15} /></a>
         </Reveal>
       </div>
 
@@ -346,33 +310,6 @@ function About() {
       <Reveal delay={0.14}>
         <WithHoneyBento />
       </Reveal>
-    </section>
-  );
-}
-
-function Skills() {
-  return (
-    <section className="section-wrap section-space" id="skills" aria-labelledby="skills-title">
-      <SectionHeading
-        eyebrow="TOOLS OF THE TRADE · 02"
-        title="A growing" accent="toolkit."
-        description="Technologies I use, explore and keep learning. No scores, just a steady curiosity for how things work."
-        id="skills-title"
-      />
-      <div className="skills-grid">
-        {skills.map(({ title, number, icon: Icon, items }, index) => (
-          <Reveal delay={(index % 3) * 0.07} key={title}>
-            <TiltCard maxTilt={5}>
-              <div className="skill-card" style={{ height: '100%' }}>
-                <div className="skill-card-top"><span className="skill-number">{number} / 05</span><Icon size={20} strokeWidth={1.45} /></div>
-                <h3>{title}</h3>
-                <div className="skill-tags">{items.map((item) => <span key={item}>{item}</span>)}</div>
-                <div className="skill-card-line" />
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
-      </div>
     </section>
   );
 }
@@ -386,56 +323,9 @@ function Projects({ selectedProject, onSelectProject }) {
   );
 }
 
-function Experience() {
-  return (
-    <section className="section-wrap section-space journey-section" id="experience" aria-labelledby="experience-title">
-      <SectionHeading eyebrow="LEARNING IN MOTION · 04" title="A journey in" accent="progress."
-        description="Learning, building and staying open to what comes next."
-        id="experience-title"
-      />
-      <div className="journey-grid">
-        <Reveal>
-          <TiltCard maxTilt={5}>
-            <div className="education-card" style={{ height: '100%' }}>
-              <div className="journey-card-top"><span className="eyebrow"><span className="eyebrow-dot" /> EDUCATION</span><span className="current-badge"><i /> IN PROGRESS</span></div>
-              <div className="education-icon"><GraduationCap size={24} strokeWidth={1.4} /></div>
-              <div className="education-date">2025 — 2029</div>
-              <h3>B.Tech, Computer Science Engineering (Artificial Intelligence &amp; Machine Learning)</h3>
-              <p>Mirai School of Technology</p>
-              <div className="education-foot"><span>UNDERGRADUATE STUDIES</span><span>01</span></div>
-            </div>
-          </TiltCard>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <TiltCard maxTilt={5}>
-            <div className="experience-placeholder" style={{ height: '100%' }}>
-              <span className="eyebrow"><span className="eyebrow-dot" /> EXPERIENCE</span>
-              <div className="placeholder-mark" aria-hidden="true"><span>+</span></div>
-              <h3>Room for what&apos;s next.</h3>
-              <p>Internships, hackathons, workshops and practical experiences will find a place here as they take shape.</p>
-              <a href="#contact" className="text-link">Start a conversation <ArrowRight size={15} /></a>
-              <span className="placeholder-coordinate">OPEN TO THE NEXT IDEA</span>
-            </div>
-          </TiltCard>
-        </Reveal>
-      </div>
-      <div className="achievements-row">
-        <div className="achievement-intro"><span className="eyebrow"><span className="eyebrow-dot" /> MILESTONES</span><h3>Good things<br />are in the making.</h3><p>A home for future certifications, competitions, workshops and academic milestones.</p></div>
-        <div className="achievement-placeholders">
-          {[
-            ['CERTIFICATION', 'Credential and issuer'],
-            ['COMPETITION', 'Event and participation'],
-            ['WORKSHOP', 'Topic and organizer'],
-          ].map(([kind, prompt], index) => (
-            <div className="achievement-item" key={kind}><span className="achievement-number">0{index + 1}</span><div><span>{kind}</span><strong>{prompt}</strong></div><span className="achievement-add">+</span></div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+const profileIconMap = { Github, Linkedin, CodeXml, ChefHat, Award, Terminal };
 
-function Profiles() {
+function Profiles({ profileItems = profiles, linkedinUrl = 'https://www.linkedin.com/in/arnav-arya-9516b5306/' }) {
   return (
     <section className="section-wrap section-space profiles-section" id="profiles" aria-labelledby="profiles-title">
       <SectionHeading eyebrow="AROUND THE WEB · 05" title="Where I" accent="practice."
@@ -443,23 +333,26 @@ function Profiles() {
         id="profiles-title"
       />
       <div className="profiles-grid">
-        {profiles.map(({ name, handle, description, href, Icon }, index) => (
+        {profileItems.map(({ name, handle, description, href, Icon, icon }, index) => {
+          const ProfileIcon = Icon || profileIconMap[icon] || CodeXml;
+          return (
           <Reveal delay={index * 0.08} key={name}>
             <TiltCard maxTilt={5}>
               <div className="profile-card" style={{ height: '100%' }}>
-                <div className="profile-top"><span className="profile-icon"><Icon size={20} strokeWidth={1.6} /></span><ArrowUpRight className="profile-external" size={16} /></div>
+                <div className="profile-top"><span className="profile-icon"><ProfileIcon size={20} strokeWidth={1.6} /></span><ArrowUpRight className="profile-external" size={16} /></div>
                 <h3>{name}</h3><span className="profile-handle">{handle}</span><p>{description}</p>
                 <a href={href} target="_blank" rel="noreferrer" aria-label={`Visit Arnav Arya's ${name} profile`}><span>Visit profile</span><ArrowRight size={15} /></a>
               </div>
             </TiltCard>
           </Reveal>
-        ))}
+          );
+        })}
         <Reveal delay={0.24}>
           <TiltCard maxTilt={5}>
             <div className="profile-linkedin" style={{ height: '100%' }}>
               <div><span className="profile-icon"><Linkedin size={20} strokeWidth={1.6} /></span><span className="linkedin-label">LET&apos;S CONNECT</span></div>
               <h3>LinkedIn</h3><p>For professional updates and conversations.</p>
-              <a href="https://www.linkedin.com/in/arnav-arya-9516b5306/" target="_blank" rel="noreferrer">Connect with me <ArrowUpRight size={15} /></a>
+              <a href={linkedinUrl} target="_blank" rel="noreferrer">Connect with me <ArrowUpRight size={15} /></a>
             </div>
           </TiltCard>
         </Reveal>
@@ -468,13 +361,13 @@ function Profiles() {
   );
 }
 
-function Contact() {
+function Contact({ contactEmail = CONTACT_EMAIL, linkedinUrl = 'https://www.linkedin.com/in/arnav-arya-9516b5306/', githubUrl = 'https://github.com/arnavarya001', copy = {} }) {
   const [formStatus, setFormStatus] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(CONTACT_EMAIL);
+    navigator.clipboard.writeText(contactEmail);
     setEmailCopied(true);
     setTimeout(() => setEmailCopied(false), 2400);
   };
@@ -485,7 +378,7 @@ function Contact() {
     if (!form.reportValidity()) return;
 
     const values = Object.fromEntries(new FormData(form).entries());
-    if (!CONTACT_EMAIL.trim()) {
+    if (!contactEmail.trim()) {
       setFormStatus('The form is ready, but message delivery is not connected yet. You can reach me on LinkedIn in the meantime.');
       return;
     }
@@ -494,7 +387,7 @@ function Contact() {
     setFormStatus('Sending your message directly to Gmail...');
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -517,7 +410,7 @@ function Contact() {
         setFormStatus('Message delivered directly to my Gmail! Thank you for reaching out.');
         form.reset();
       } else if (data.message && data.message.toLowerCase().includes('activate')) {
-        setFormStatus('Message sent! FormSubmit sent a 1-time activation link to arnavarya2004@gmail.com — click confirm in your inbox to complete activation.');
+        setFormStatus(`Message sent! FormSubmit sent a 1-time activation link to ${contactEmail} — click confirm in your inbox to complete activation.`);
         form.reset();
       } else {
         throw new Error(data.message || 'Direct transmission error');
@@ -527,7 +420,7 @@ function Contact() {
       const subject = encodeURIComponent(values.subject);
       const body = encodeURIComponent(`From: ${values.name} (${values.email})\n\n${values.message}`);
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      setFormStatus('Opening your email client to send your message directly to arnavarya2004@gmail.com.');
+      setFormStatus(`Opening your email client to send your message directly to ${contactEmail}.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -536,21 +429,21 @@ function Contact() {
   return (
     <section className="contact-section" id="contact" aria-labelledby="contact-title">
       <div className="section-wrap contact-wrap">
-        <div className="contact-topline"><span><span className="eyebrow-dot" /> OPEN A CONVERSATION</span><span>06 / LET&apos;S MAKE IT REAL</span></div>
+        <div className="contact-topline"><span><span className="eyebrow-dot" /> {copy.contactEyebrow || 'OPEN A CONVERSATION'}</span><span>{copy.contactStep || "06 / LET'S MAKE IT REAL"}</span></div>
         <div className="contact-grid">
           <Reveal className="contact-copy">
-            <h2 id="contact-title">Have an ambitious idea?<br /><em>Let&apos;s build.</em></h2>
-            <p>Have a project, a challenge, or an engineering role to explore? I&apos;d love to connect and build something extraordinary.</p>
+            <h2 id="contact-title">{copy.contactTitle || 'Have an ambitious idea?'}<br /><em>{copy.contactAccent || "Let's build."}</em></h2>
+            <p>{copy.contactDescription || "Have a project, a challenge, or an engineering role to explore? I'd love to connect and build something extraordinary."}</p>
             <div className="contact-links">
-              <a href="https://www.linkedin.com/in/arnav-arya-9516b5306/" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>
-              <a href="https://github.com/arnavarya001" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a>
+              <a href={linkedinUrl} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>
+              <a href={githubUrl} target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a>
             </div>
 
             {/* Quick Copy Card (WithHoney Vermilion Accent) */}
             <div className="quick-copy-card" onClick={handleCopyEmail}>
               <div className="quick-copy-left">
                 <span className="quick-copy-label">DIRECT INBOX // CLICK TO COPY</span>
-                <span className="quick-copy-email">{CONTACT_EMAIL}</span>
+                <span className="quick-copy-email">{contactEmail}</span>
               </div>
               <div className="quick-copy-btn">
                 {emailCopied ? (
@@ -596,13 +489,13 @@ function Contact() {
   );
 }
 
-function Footer({ backToTop }) {
+function Footer({ backToTop, profile = {}, copy = {} }) {
   return (
     <footer className="site-footer">
       <div className="section-wrap footer-inner">
-        <Brand footer />
-        <span className="footer-note">Built with curiosity, one detail at a time.</span>
-        <div className="footer-right"><span>© {new Date().getFullYear()} ARNAV ARYA</span>{backToTop && <a href="#home" className="back-to-top" aria-label="Back to top"><ArrowUp size={16} /></a>}</div>
+        <Brand footer profile={profile} copy={copy} />
+        <span className="footer-note">{copy.footerNote || 'Built with curiosity, one detail at a time.'}</span>
+        <div className="footer-right"><a className="footer-admin-link" href="/admin">Admin</a><span>© {new Date().getFullYear()} ARNAV ARYA</span>{backToTop && <a href="#home" className="back-to-top" aria-label="Back to top"><ArrowUp size={16} /></a>}</div>
       </div>
     </footer>
   );
@@ -623,28 +516,20 @@ const mapProjectToRow = (p, onSelect) => ({
   title: p.title,
   meta: (p.categories || p.preview?.chips || p.technologies || []).slice(0, 2).join(' / '),
   img: p.preview?.image,
+  alt: p.preview?.imageLabel || p.title,
   onClick: () => onSelect(p),
 });
-const ruleLines = [
-  ...skills.map((g) => ({ k: g.title, v: g.items.join(' · ') })),
-  { k: 'Education', v: 'B.Tech, Computer Science Engineering (Artificial Intelligence & Machine Learning) · Mirai School of Technology · 2025—2029', id: 'experience' },
-];
 const profileRows = [
   ...profiles.map((p) => ({ title: p.name, meta: p.handle, href: p.href, img: '' })),
   { title: 'LinkedIn', meta: 'Arnav Arya', href: 'https://www.linkedin.com/in/arnav-arya-9516b5306/', img: '' },
 ];
 
-// ── Build slug → project map ───────────────────────────────────────────────
-const projectSlugMap = new Map(
-  allProjectsWithScores.map((p) => [slugify(p.title), p])
-);
-
 // ── Hash-based routing helpers ────────────────────────────────────────────
-function getProjectFromHash() {
+function getProjectFromHash(projects) {
   const hash = window.location.hash; // e.g. #project/bookmyshow-clone
   const m = hash.match(/^#project\/(.+)$/);
   if (!m) return null;
-  return projectSlugMap.get(m[1]) || null;
+  return projects.find((project) => slugify(project.title) === m[1]) || null;
 }
 
 // Store scroll position in sessionStorage so it survives hash changes
@@ -672,29 +557,71 @@ function closeProjectPage() {
 
 function App() {
   const reduceMotion = useReducedMotion();
+  const [projects, setProjects] = useState(fallbackProjects);
+  const [settings, setSettings] = useState(fallbackSettings);
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [backToTop, setBackToTop] = useState(false);
-  const [currentProject, setCurrentProject] = useState(() => getProjectFromHash());
+  const [currentProject, setCurrentProject] = useState(() => getProjectFromHash(fallbackProjects));
   const [projectFilter, setProjectFilter] = useState('all');
+  const { scoredProjects, allProjectsWithScores } = useMemo(() => buildProjectCollections(projects), [projects]);
+  const siteSettings = useMemo(() => normalizeSettings(settings), [settings]);
+  const siteProfile = siteSettings.profile;
+  const siteCopy = siteSettings.siteCopy;
+  const stack = useMemo(() => buildTechStack(siteSettings.skills), [siteSettings.skills]);
+  const activeProfiles = siteSettings.profiles;
+  const activePickerItems = siteSettings.aboutStory;
+  const dynamicProfileRows = useMemo(() => [
+    ...activeProfiles.map((profile) => ({ title: profile.name, meta: profile.handle, href: profile.href, img: '' })),
+    { title: 'LinkedIn', meta: siteProfile.name, href: siteProfile.linkedinUrl, img: '' },
+  ], [activeProfiles, siteProfile.linkedinUrl, siteProfile.name]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/projects')
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error('Backend unavailable'))))
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length) setProjects(data);
+      })
+      .catch(() => {
+        // Keep the bundled project data available when the backend is offline.
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/settings')
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error('Settings unavailable'))))
+      .then((data) => {
+        if (active && data) setSettings(normalizeSettings(data));
+      })
+      .catch(() => {
+        // Keep the bundled settings available when the backend is offline.
+      });
+    return () => { active = false; };
+  }, []);
 
   // Listen to hash changes (browser back/forward)
   useEffect(() => {
     const onHash = () => {
-      const proj = getProjectFromHash();
+      const proj = getProjectFromHash(allProjectsWithScores);
       setCurrentProject(proj);
       // If navigating back to home via browser back button, restore scroll
       if (!proj) {
-        const savedY = Number(sessionStorage.getItem(SCROLL_KEY) || '0');
+        const savedPosition = sessionStorage.getItem(SCROLL_KEY);
+        if (savedPosition === null) return;
+        const savedY = Number(savedPosition) || 0;
         sessionStorage.removeItem(SCROLL_KEY);
         requestAnimationFrame(() => {
           window.scrollTo({ top: savedY, behavior: 'instant' });
         });
       }
     };
+    onHash();
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, []);
+  }, [allProjectsWithScores]);
 
   const handleSelectProject = useCallback((p) => { openProjectPage(p); }, []);
   const handleCloseProject = useCallback(() => { closeProjectPage(); setCurrentProject(null); }, []);
@@ -802,19 +729,25 @@ function App() {
       <PortraitFlyThrough
         reduceMotion={reduceMotion}
         onSelectProject={handleSelectProject}
+        projects={allProjectsWithScores}
+        resumeUrl={siteProfile.resumeUrl}
+        profile={siteProfile}
       />
-      <KineticMarquee type="tech" direction="left" />
+      <KineticMarquee skills={stack.items} type="tech" direction="left" />
       <Header
         activeSection={activeSection}
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
         theme={theme}
         toggleTheme={toggleTheme}
+        resumeUrl={siteProfile.resumeUrl}
+        profile={siteProfile}
+        copy={siteCopy}
       />
       <main id="main">
-        <AboutProfile projectCount={allProjectsWithScores.length} />
-        <Picker items={pickerItems} />
-        <Warp before="Idea // Interface" after="Impact" />
+        <AboutProfile projectCount={allProjectsWithScores.length} profile={siteProfile} />
+        <Picker items={activePickerItems} />
+        <Warp before={siteCopy.warpBefore} after={siteCopy.warpAfter} />
         <div id="archive" style={{ position: 'relative', top: '-100px' }} />
         <HoverRows
           id="projects"
@@ -844,21 +777,23 @@ function App() {
             </div>
           }
         />
-        <Rules lines={ruleLines} />
-        <TechStack />
+        <TechStack stack={stack} copy={siteSettings.techStack} />
+        <OpenSourceContributions username={siteProfile.githubUsername} enabled={siteSettings.contributions.showOnPortfolio !== false} content={siteSettings.openSource} />
+        <ProblemSolvingSection settings={siteSettings.problemSolving} />
+        <CertificatesSection certificates={siteSettings.certificates} content={siteSettings.certificatesCopy} />
         <HoverRows
           id="profiles"
-          title="Where I practice"
-          count={String(profileRows.length).padStart(2, '0')}
+          title={siteCopy.profilesTitle}
+          count={String(dynamicProfileRows.length).padStart(2, '0')}
           color="#ef3e3e"
-          items={profileRows}
+          items={dynamicProfileRows}
         />
-        <SignBar left="Got a project?" right="Say hello" />
-        <Contact />
+        <SignBar left={siteCopy.signLeft} right={siteCopy.signRight} />
+        <Contact contactEmail={siteProfile.email} linkedinUrl={siteProfile.linkedinUrl} githubUrl={siteProfile.githubUrl} copy={siteCopy} />
         <Wordmark text="arnav" />
       </main>
       <CornerBadge />
-      <Footer backToTop={backToTop} />
+      <Footer backToTop={backToTop} profile={siteProfile} copy={siteCopy} />
     </>
   );
 }
