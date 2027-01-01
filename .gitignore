@@ -6,3 +6,5 @@ dist-ssr/
 server/data/problem-solving-cache.json
 server/data/problem-solving-cache.json.tmp
 
+.vercel
+.env*
