@@ -1,5 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import settingsData from './data/site.json' with { type: 'json' };
+import projectsData from './data/projects.json' with { type: 'json' };
 
 const projectRoot = resolve(process.cwd());
 
@@ -15,11 +17,11 @@ async function readJson(candidates, fallback) {
 }
 
 export function getSettings() {
-  return readJson(['server/data/site.json', 'src/site-data.json'], {});
+  return readJson(['server/data/site.json', 'src/site-data.json'], settingsData);
 }
 
 export function getProjects() {
-  return readJson(['server/data/projects.json', 'src/projects.json'], []);
+  return readJson(['server/data/projects.json', 'src/projects.json'], projectsData);
 }
 
 export function sendJson(response, status, payload) {
